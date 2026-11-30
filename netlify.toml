@@ -1,0 +1,26 @@
+# Configuración de Netlify para la app de cartera de Universidad AmarYYa
+# Sitio: eclectic-druid-25fab1.netlify.app
+
+[build]
+  # La app es un solo archivo HTML: no necesita compilación.
+  # Netlify instala solo la dependencia de package.json (@netlify/blobs) para la función de datos.
+  publish = "."
+  command = ""
+
+[functions]
+  # Función de la base compartida: netlify/functions/datos.mjs (responde en /api/datos)
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+# Que el navegador siempre traiga la versión más reciente de la app
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    Cache-Control = "no-cache, no-store, must-revalidate"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
