@@ -1,0 +1,10 @@
+{
+  "name": "amaryya-cartera",
+  "version": "4.22.0",
+  "private": true,
+  "description": "Cartera y comisiones de Universidad AmarYYa: app web con base compartida en Netlify Blobs",
+  "type": "module",
+  "dependencies": {
+    "@netlify/blobs": "^11.1.0"
+  }
+}
